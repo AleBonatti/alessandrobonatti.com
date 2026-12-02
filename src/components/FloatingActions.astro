@@ -106,20 +106,29 @@ const { locale, t } = Astro.props;
       color 0.2s ease;
   }
   /* Yellow with a black edge: visible on black, white and the yellow Passions section. */
+  /* At rest the pair sits right under the four 48px social buttons in Contact (8px gaps,
+     216px in all): the CV button takes what the back-to-top one leaves (160px), so both rows
+     end up the same width. Type and padding are sized so the longest label, "Scarica il CV",
+     fits in 160px; shorter ones are centred. min-width, so a longer future label can still grow. */
   .fab-cv {
-    padding: 0 16px;
+    min-width: calc(4 * 48px + 3 * 8px - 8px - 48px);
+    gap: 6px;
+    padding: 0 12px;
     border: 1px solid var(--black);
     background: var(--yellow);
     color: var(--black);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
   .fab-short {
     display: none;
   }
   @media (max-width: 519.98px) {
+    .fab-cv {
+      min-width: 48px;
+    }
     .fab-long {
       display: none;
     }
@@ -127,9 +136,10 @@ const { locale, t } = Astro.props;
       display: inline;
     }
   }
-  /* Black with a white edge: visible on white, yellow and black sections. */
+  /* Black with a grey edge, the same #777 as the social buttons it rests under at the end of
+     the page. The black fill keeps it visible on white and yellow; the edge on black sections. */
   .fab-top {
-    border: 1px solid var(--white);
+    border: 1px solid #777;
     background: var(--black);
     color: var(--white);
   }

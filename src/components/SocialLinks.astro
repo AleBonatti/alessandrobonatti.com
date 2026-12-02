@@ -32,6 +32,9 @@ const iconSize = size === 'lg' ? 20 : 18;
     gap: 8px;
   }
   .soc {
+    /* The 1px border counts inside the size (52/48px), like the buttons next to them;
+       without this they rendered 2px larger (54/50px). */
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
