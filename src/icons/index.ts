@@ -1,12 +1,12 @@
 /**
- * Monochrome icons (Font Awesome Free / Simple Icons, see design handoff).
+ * Monochrome icons (Font Awesome Free / Simple Icons, see design handoff; globe from Lucide).
  * Every name here must have a matching `<name>.svg` in this folder:
  * the Icon component throws at build time if one is missing.
  */
 export const ICON_NAMES = [
   'accessibility', 'aws', 'cicd', 'claude', 'css3', 'digitalocean', 'docker', 'drizzle', 'fastify', 'figma', 'github',
-  'gitkraken', 'laravel', 'linkedin', 'linux', 'mssql', 'mysql', 'next', 'node', 'npm',
-  'php', 'postgresql', 'python', 'react', 'seo', 'tailwind', 'telegram', 'typescript',
+  'gitkraken', 'globe', 'laravel', 'linkedin', 'linux', 'mail', 'mssql', 'mysql', 'next', 'node', 'npm',
+  'php', 'phone', 'postgresql', 'python', 'react', 'seo', 'tailwind', 'telegram', 'typescript',
   'vercel', 'vscode', 'vue', 'whatsapp',
 ] as const;
 
