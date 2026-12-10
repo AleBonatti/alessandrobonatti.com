@@ -15,7 +15,11 @@ import { LOCALES, cvPdfPath } from '../src/i18n/locales.ts';
 import { DIST, ORIGIN, ROOT, serveDist } from './lib/serve-dist.ts';
 
 async function main(): Promise<void> {
-  const browser = await chromium.launch();
+  // On Linux (the CI runner) headless Chromium hints fonts by default: every glyph's width is
+  // rounded to whole pixels, so at 9pt the gaps between letters become uneven ("stud ying") and
+  // letters overlap where letter-spacing is negative. Without hinting, text is laid out with
+  // exact (subpixel) widths, as on macOS. Harmless on macOS, where the flag changes nothing.
+  const browser = await chromium.launch({ args: ['--font-render-hinting=none'] });
   try {
     const context = await browser.newContext();
     await serveDist(context);
